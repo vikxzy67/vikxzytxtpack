@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIKXZY - Texture Pack</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;scroll-behavior:smooth}
+body{background:#000;color:white;overflow-x:hidden}
+a{text-decoration:none;color:white}
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none}
+nav,.hero,.section,.about,footer{position:relative;z-index:1}
+@keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes gradMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes shineMove{from{left:-100%}to{left:200%}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.4)}50%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
+@keyframes logoGlow{0%,100%{filter:drop-shadow(0 0 5px rgba(255,255,255,.6))}50%{filter:drop-shadow(0 0 15px rgba(255,255,255,.9))}}
+
+/* NAV + LOGO ANIMASI */
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);position:sticky;top:0;z-index:99;border-bottom:1px solid #222}
+.logo{display:flex;align-items:center;gap:9px}
+.logo-img{width:38px;height:38px;border-radius:12px;overflow:hidden;border:1.5px solid white;animation:logoGlow 2s infinite;flex-shrink:0}
+.logo-img img{width:100%;height:100%;object-fit:cover}
+.logo-txt{line-height:1}
+.logo-txt b{font-size:22px;letter-spacing:2px;background:linear-gradient(90deg,#fff,#888,#fff,#ccc,#fff);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:gradMove 2.5s linear infinite}
+.logo-txt small{display:block;font-size:8px;letter-spacing:4px;color:#888;font-weight:800}
+.nav-links{display:flex;gap:13px;font-size:12px;font-weight:700;color:#888}
+.nav-links a{color:#888}.nav-links b{color:white}
+
+.hero{padding:28px 18px 10px}
+.profile{display:flex;gap:14px;align-items:center;animation:fadeUp .6s ease}
+.avatar{width:86px;height:86px;border-radius:26px;overflow:hidden;flex-shrink:0;animation:float 3s ease-in-out infinite;border:2px solid white;box-shadow:0 0 35px rgba(255,255,255,.35)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.hero h1{font-size:34px;background:linear-gradient(90deg,#fff,#888,#fff,#555,#fff);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:gradMove 3s linear infinite}
+.hero p{color:#aaa;font-size:13px;margin:6px 0}
+.badge{display:inline-block;background:white;color:black;font-size:11px;font-weight:900;padding:5px 10px;border-radius:20px}
+.btn-row{display:flex;gap:10px;margin-top:14px}
+.btn{flex:1;text-align:center;padding:13px;border-radius:14px;font-weight:800;font-size:14px;position:relative;overflow:hidden}
+.wa{background:white;color:black;animation:pulse 2s infinite}
+.dc{background:#161616;border:1px solid #333}
+.yt{background:#111;border:1px solid #222}
+.marquee{overflow:hidden;white-space:nowrap;border-top:1px solid #222;border-bottom:1px solid #222;padding:10px 0;margin-top:18px;background:#050505}
+.marquee-inner{display:inline-block;animation:marquee 12s linear infinite;font-weight:900;font-size:13px;letter-spacing:2px;color:#666}
+.marquee-inner span{color:white}
+
+.section{padding:18px}
+.filter{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.filter button{padding:9px 15px;border-radius:20px;border:none;font-weight:800;cursor:pointer;font-size:12px}
+.active{background:white;color:black}.inactive{background:#1a1a1a;color:#ccc}
+.search{width:100%;padding:13px 14px;border-radius:12px;background:#111;border:1px solid #333;color:white;outline:none}
+
+/* SERIES HEADER - BEDA TIAP SERIES */
+.series{margin-top:28px;border-radius:20px;padding:16px 14px 14px;border:1px solid #222;background:linear-gradient(145deg,#0d0d0d,#050505)}
+.series-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.series-head h2{font-size:18px;letter-spacing:1px}
+.series-head span{font-size:11px;color:#888;background:#1a1a1a;padding:5px 9px;border-radius:20px}
+.s-vikxzy{border-color:#444}.s-vikxzy h2{background:linear-gradient(90deg,#fff,#888,#fff);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:gradMove 3s linear infinite}
+.s-matrix{border-color:#333}.s-matrix h2{color:#fff}
+.s-astryx h2{color:#ddd}
+.s-xiahns h2{color:#bbb}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#121212;border:1px solid #2a2a2a;border-radius:18px;overflow:hidden;animation:fadeUp .5s ease;transition:.2s}
+.card:hover{border-color:white;box-shadow:0 0 22px rgba(255,255,255,.12)}
+.card-img{height:86px;display:flex;align-items:center;justify-content:center;font-size:36px;position:relative;overflow:hidden;background:#0a0a0a}
+.card-img::after{content:'';position:absolute;top:0;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);animation:shineMove 2.8s infinite}
+.card-body{padding:11px}.card-body h3{font-size:13px}.card-body p{font-size:11px;color:#888;margin:5px 0}
+.price{font-weight:900}.free{color:#aaa}
+.buy{display:block;text-align:center;margin-top:9px;background:white;color:black;padding:10px;border-radius:10px;font-weight:900;font-size:13px}
+.about{background:#0a0a0a;border:1px solid #222;border-radius:20px;padding:20px;margin:20px;line-height:1.7}
+.about p{color:#bbb;font-size:14px;margin-bottom:10px}.about b{color:white}
+footer{text-align:center;padding:25px;color:#555;font-size:12px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr 1fr 1fr}.hero,.section,nav,.about{max-width:920px;margin:auto}}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+
+<nav>
+  <div class="logo">
+    <div class="logo-img"><img src="https://github.com/vikxzy67.png"></div>
+    <div class="logo-txt"><b>VIKXZY</b><small>TEXTURE PACK</small></div>
+  </div>
+  <div class="nav-links"><a href="#toko"><b>TOKO</b></a><a href="#tentang">TENTANG</a><a href="https://wa.me/6285828375613">CONTACT</a></div>
+</nav>
+
+<div class="hero">
+  <div class="profile">
+    <div class="avatar"><img src="https://github.com/vikxzy67.png"></div>
+    <div><h1>VIKXZY ✓</h1><p>@vikxzyv1 • Texture Pack Minecraft</p><span class="badge">★ TRUSTED SELLER</span></div>
+  </div>
+  <p style="margin-top:14px;color:#ccc;line-height:1.5">Pack bersih, FPS naik, PvP makin enak.<br>Udah dipake 1.000+ player Indonesia.</p>
+  <div class="btn-row"><a class="btn wa" href="https://wa.me/6285828375613">WhatsApp</a><a class="btn dc" href="https://discord.gg/vikxzy">Discord</a></div>
+  <div class="btn-row"><a class="btn yt" href="#toko">▶ Lihat Semua Pack</a></div>
+  <div class="marquee"><div class="marquee-inner"><span>VIKXZY • </span>FPS BOOST • CLEAN PACK • PVP READY • MATRIX • ASTRYX • XIAHNS • <span>VIKXZY • </span>FPS BOOST • CLEAN PACK • PVP READY • MATRIX • ASTRYX • XIAHNS • </div></div>
+</div>
+
+<div class="section" id="toko">
+  <h2 style="font-size:21px">ALL PACKS 🔥</h2>
+  <small style="color:#777">Pilih series yang lu suka</small>
+  <div class="filter">
+    <button class="active" onclick="showSeries('all',this)">SEMUA</button>
+    <button class="inactive" onclick="showSeries('vikxzy',this)">VIKXZY</button>
+    <button class="inactive" onclick="showSeries('matrix',this)">MATRIX</button>
+    <button class="inactive" onclick="showSeries('astryx',this)">ASTRYX</button>
+    <button class="inactive" onclick="showSeries('xiahns',this)">XIAHNS</button>
+  </div>
+  <input class="search" id="search" onkeyup="cari()" placeholder="🔍 Cari pack... contoh: matrix black">
+
+  <!-- VIKXZY SERIES -->
+  <div class="series s-vikxzy" data-series="vikxzy">
+    <div class="series-head"><h2>⚡ VIKXZY SERIES</h2><span>3 PACKS • PREMIUM</span></div>
+    <div class="grid">
+      <div class="card" data-name="blackvikxzy"><div class="card-img">⬛</div><div class="card-body"><h3>Blackvikxzy 16x</h3><p>⭐ 5.0 • PREMIUM • 1.8 - 1.21</p><div class="price">Rp 30.000</div><a class="buy" href="https://wa.me/6285828375613?text=Halo%20VIKXZY,%20mau%20beli%20Blackvikxzy">BELI SEKARANG</a></div></div>
+      <div class="card" data-name="redvikxzy"><div class="card-img">🟥</div><div class="card-body"><h3>Redvikxzy 16x</h3><p>⭐ 5.0 • PREMIUM • 1.8 - 1.21</p><div class="price">Rp 30.000</div><a class="buy" href="https://wa.me/6285828375613?text=Halo%20VIKXZY,%20mau%20beli%20Redvikxzy">BELI SEKARANG</a></div></div>
+      <div class="card" data-name="vikxzy clean free"><div class="card-img">💧</div><div class="card-body"><h3>VIKXZY Clean 16x</h3><p>⭐ 4.8 • FREE • 1.8+</p><div class="price free">GRATIS</div><a class="buy" href="https://wa.me/6285828375613?text=Halo%20VIKXZY,%20mau%20download%20Clean%20FREE">DOWNLOAD</a></div></div>
+      <div class="card" data-name="vikxzy nebula"><div class="card-img">🌌</div><div class="card-body"><h3>VIKXZY Nebula 16x</h3><p>⭐ 4.9 • PREMIUM • 1.8 - 1.21</p><div class="price">Rp 25.000</div><a class="buy" href="https://wa.me/6285828375613?text=Halo%20VIKXZY,%20mau%20beli%20Nebula">BELI SEKARANG</a></div></div>
+    </div>
+  </div>
+
+  <!-- MATRIX SERIES -->
+  <div class="series s-matrix" data-series="matrix">
+    <div class="series-head"><h2>◼ MATRIX SERIES</h2><span>4 PACKS • PREMIUM</span></div>
+    <div class="grid">
+      <div class="card" data-name="matrix black"><div class="card-img">⬛</div><div class="card-body"><h3>Matrix Black 16x</h3><p>⭐ 4.9 • PREMIUM</p><div class="price">Rp 25.000</div><a class="buy" href="https://wa.me/6285828375613?text=Halo%20VIKXZY,%20mau%20beli%20Matrix%20Black">BELI SEKARANG</a></div></div>
+      <div class="card" data-name="matrix white"><div class="card-img">⬜</div><div class="card-body"><h3>Matrix White 16x</h3><p>⭐ 4.9 • PREMIUM</p><div class="price">Rp 25.000</div><a class="buy" href="https://wa.me/6285828375613?text=Halo%20VIKXZY,%20mau%20beli%20Matrix%20White">BELI SEKARANG</a></div></div>
+      <div class="card" data-name="matrix red"><div class="card-img">🟥</div><div class="card-body"><h3>Matrix Red 16x</h3><p>⭐ 4.8 • PREMIUM</p><div class="price">Rp 25.000</div><a class="buy" href="https://wa.me/6285828375613?text=Halo%20VIKXZY,%20mau%20beli%20Matrix%20Red">BELI SEKARANG</a></div></div>
+      <div class="card" data-name="matrix grey gray"><div class="card-img">⬜</div><div class="card-body"><h3>Matrix Grey 16x</h3><p>⭐ 4.8 • PREMIUM</p><div class="price">Rp 25.000</div><a class="buy" href="https://wa.me/6285828375613?text=Halo%20VIKXZY,%20mau%20beli%20Matrix%20Grey">BELI SEKARANG</a></div></div>
+    </div>
+  </div>
+
+  <!-- ASTRYX SERIES -->
+  <div class="series s-astryx" data-series="astryx">
+    <div class="series-head"><h2>🌑 ASTRYX SERIES</h2><span>4 PACKS • PREMIUM</span></div>
+    <div class="grid">
+      <div class="card" data-name="astryx black"><div class="card-img">🌑</div><div class="card-body"><h3>Astryx Black 16x</h3><p>⭐ 4.9 • PREMIUM</p><div class="price">Rp 28.000</div><a class="buy" href="https://wa.me/6285828375613?text=Halo%20VIKXZY,%20mau%20beli%20Astryx%20Black">BELI SEKARANG</a></div></div>
+      <div class="card" data-name="astryx white"><div class="card-img">🌕</div><div class="card-body"><h3>Astryx White 16x</h3><p>⭐ 4.9 • PREMIUM</p><div class="price">Rp 28.000</div><a class="buy" href="https://wa.me/6285828375613?text=Halo%20VIKXZY,%20mau%20beli%20Astryx%20White">BELI SEKARANG</a></div></div>
+      <div class="card" data-name="astryx red"><div class="card-img">🔴</div><div class="card-body"><h3>Astryx Red 16x</h3><p>⭐ 4.8 • PREMIUM</p><div class="price">Rp 28.000</div><a class="buy" href="https://wa.me/6285828375613?text=Halo%20VIKXZY,%20mau%20beli%20Astryx%20Red">BELI SEKARANG</a></div></div>
+      <div class="card" data-name="astryx grey gray"><div class="card-img">🌫️</div><div class="card-body"><h3>Astryx Grey 16x</h3><p>⭐ 4.8 • PREMIUM</p><div class="price">Rp 28.000</div><a class="buy" href="https://wa.me/6285828375613?text=Halo%20VIKXZY,%20mau%20beli%20Astryx%20Grey">BELI SEKARANG</a></div></div>
+    </div>
+  </div>
+
+  <!-- XIAHNS SERIES -->
+  <div class="series s-xiahns" data-series="xiahns">
+    <div class="series-head"><h2>🤍 XIAHNS SERIES</h2><span>4 PACKS • PREMIUM</span></div>
+    <div class="grid">
+      <div class="card" data-name="xiahns black"><div class="card-img">🖤</div><div class="card-body"><h3>Xiahns Black 16x</h3><p>⭐ 4.9 • PREMIUM</p><div class="price">Rp 22.000</div><a class="buy" href="https://wa.me/6285828375613?text=Halo%20VIKXZY,%20mau%20beli%20Xiahns%20Black">BELI SEKARANG</a></div></div>
+      <div class="card" data-name="xiahns white"><div class="card-img">🤍</div><div class="card-body"><h3>Xiahns White 16x</h3><p>⭐ 4.9 • PREMIUM</p><div class="price">Rp 22.000</div><a class="buy" href="https://wa.me/6285828375613?text=Halo%20VIKXZY,%20mau%20beli%20Xiahns%20White">BELI SEKARANG</a></div></div>
+      <div class="card" data-name="xiahns red"><div class="card-img">❤️</div><div class="card-body"><h3>Xiahns Red 16x</h3><p>⭐ 4.8 • PREMIUM</p><div class="price">Rp 22.000</div><a class="buy" href="https://wa.me/6285828375613?text=Halo%20VIKXZY,%20mau%20beli%20Xiahns%20Red">BELI SEKARANG</a></div></div>
+      <div class="card" data-name="xiahns grey gray"><div class="card-img">🩶</div><div class="card-body"><h3>Xiahns Grey 16x</h3><p>⭐ 4.8 • PREMIUM</p><div class="price">Rp 22.000</div><a class="buy" href="https://wa.me/6285828375613?text=Halo%20VIKXZY,%20mau%20beli%20Xiahns%20Grey">BELI SEKARANG</a></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="about" id="tentang">
+  <h2>ABOUT ME — VIKXZY</h2>
+  <p><b>Hello, I'm VIKXZY.</b></p>
+  <p>I create Texture Packs for Minecraft, focused on clean visuals, high FPS, and smooth PvP gameplay.</p>
+  <p>Every pack I make is designed with attention to detail — from swords, blocks, to GUI — so it feels clean, sharp, and comfortable to play for hours.</p>
+  <p>I started making packs because I wanted a pack that is simple, but still looks premium. Now, my packs are used by more than 1,000+ players in Indonesia.</p>
+  <p>Thank you for supporting VIKXZY. New packs will always be updated, stay tuned.</p>
+  <p><b>— VIKXZY</b></p>
+  <a class="btn wa" style="display:block;margin-top:10px" href="https://wa.me/6285828375613">Chat Me on WhatsApp</a>
+</div>
+
+<footer>© 2026 VIKXZY - Made by VIKXZY<br>WA: +62 858-2837-5613</footer>
+
+<script>
+function showSeries(cat,btn){
+  document.querySelectorAll('.filter button').forEach(b=>b.className='inactive');btn.className='active';
+  document.querySelectorAll('.series').forEach(s=>{s.style.display=(cat=='all'||s.dataset.series==cat)?'block':'none'});
+}
+function cari(){
+  let q=document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('.card').forEach(c=>{c.style.display=c.dataset.name.includes(q)?'block':'none'});
+  if(q){document.querySelectorAll('.series').forEach(s=>s.style.display='block')}
+}
+const canvas=document.getElementById('particles');const ctx=canvas.getContext('2d');let W,H,parts=[];
+function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight}resize();addEventListener('resize',resize);
+for(let i=0;i<50;i++){parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+0.5,s:Math.random()*0.5+0.2,o:Math.random()*0.5+0.2})}
+function draw(){ctx.clearRect(0,0,W,H);parts.forEach(p=>{p.y-=p.s;if(p.y<0)p.y=H;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${p.o})`;ctx.fill()});requestAnimationFrame(draw)}draw();
+document.querySelectorAll('.card').forEach(card=>{card.addEventListener('touchmove',e=>{let r=card.getBoundingClientRect();let x=(e.touches[0].clientX-r.left)/r.width-0.5;let y=(e.touches[0].clientY-r.top)/r.height-0.5;card.style.transform=`perspective(600px) rotateY(${x*12}deg) rotateX(${-y*12}deg) scale(1.03)`});card.addEventListener('touchend',()=>card.style.transform='')});
+</script>
+</body>
+</html>
